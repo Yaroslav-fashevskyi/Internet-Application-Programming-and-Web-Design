@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>IP Lookup Service</title>
+    <meta name="description" content="IP Lookup Service — вебінтерфейс і форми для перевірки IP та доступу до API." />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+<a class="skip-link" href="#main">Перейти до контенту</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand banner" aria-label="IP Lookup Service">
+            <div class="banner-title">IP Lookup Service</div>
+            <div class="banner-subtitle">Network &amp; IP information panel</div>
+        </div>
+
+        <button
+                class="burger"
+                type="button"
+                aria-label="Відкрити меню"
+                aria-expanded="false"
+                aria-controls="site-nav"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Головне меню">
+            <ul class="nav-list">
+                <li><a href="#about">Про сервіс</a></li>
+                <li><a href="#features">Можливості</a></li>
+                <li><a href="#lookup">Перевірка IP</a></li>
+                <li><a href="#api">API</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main" class="site-main">
+    <section class="hero" aria-labelledby="page-title">
+        <div class="container hero-layout">
+            <div class="hero-text">
+                <h1 id="page-title">IP Lookup</h1>
+                <p class="lead">
+                    Перевірка IP-адрес та базових мережевих даних через вебінтерфейс або API.
+                </p>
+            </div>
+
+            <figure class="hero-banner">
+                <img
+                        src="img/panel-banner.png"
+                        alt="Панель IP Lookup Service з полем введення IP та результатами перевірки"
+                        width="800"
+                        height="450"
+                />
+            </figure>
+        </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+        <div class="container">
+            <h2 id="about-title">Про сервіс</h2>
+            <p>
+                Сервіс дозволяє швидко перевіряти IP-адреси та використовувати результати у технічній
+                підтримці й аналізі мережевого трафіку.
+            </p>
+        </div>
+    </section>
+
+    <section id="features" class="section" aria-labelledby="features-title">
+        <div class="container">
+            <h2 id="features-title">Можливості</h2>
+
+            <div class="cards">
+                <article class="card">
+                    <h3>Перевірка IP</h3>
+                    <p>Введення IP-адреси та отримання відповіді у вибраному форматі.</p>
+                </article>
+
+                <article class="card">
+                    <h3>API доступ</h3>
+                    <p>Форма для запиту токена, щоб інтегрувати сервіс у свої системи.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Швидкий інтерфейс</h3>
+                    <p>Зручний вебінтерфейс для ручної перевірки адрес без зайвих дій.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Мережева аналітика</h3>
+                    <p>Базова інформація для технічного аналізу мережевого трафіку та діагностики.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА 1 -->
+    <section id="lookup" class="section" aria-labelledby="lookup-title">
+        <div class="container">
+            <h2 id="lookup-title">Перевірка IP</h2>
+
+            <form class="form" action="#" method="get" novalidate>
+                <div class="form-row">
+                    <label for="ip">IP-адреса (IPv4)</label>
+                    <input
+                            id="ip"
+                            name="ip"
+                            type="text"
+                            placeholder="8.8.8.8"
+                            required
+                            minlength="7"
+                            maxlength="15"
+                            pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                            autocomplete="off"
+                    />
+                </div>
+
+                <div class="form-row">
+                    <label for="format">Формат відповіді</label>
+                    <select id="format" name="format" required>
+                        <option value="">Оберіть</option>
+                        <option value="ui">UI</option>
+                        <option value="json">JSON</option>
+                    </select>
+                </div>
+
+                <button class="button" type="submit">Перевірити</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ФОРМА 2 -->
+    <section id="api" class="section" aria-labelledby="api-title">
+        <div class="container">
+            <h2 id="api-title">Запит доступу до API</h2>
+
+            <form class="form" action="#" method="post" novalidate>
+                <div class="form-row">
+                    <label for="api-email">Email</label>
+                    <input
+                            id="api-email"
+                            name="email"
+                            type="email"
+                            placeholder="name@example.com"
+                            required
+                            autocomplete="email"
+                    />
+                </div>
+
+                <div class="form-row">
+                    <label for="token-name">Назва токена</label>
+                    <input
+                            id="token-name"
+                            name="token_name"
+                            type="text"
+                            placeholder="my-app"
+                            required
+                            minlength="3"
+                            maxlength="32"
+                            pattern="^[a-z0-9-]+$"
+                            autocomplete="off"
+                    />
+                </div>
+
+                <button class="button" type="submit">Надіслати</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© <time datetime="2026">2026</time> IP Lookup Service</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
