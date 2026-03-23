@@ -33,6 +33,8 @@
         </button>
 
         <nav class="site-nav" id="site-nav" aria-label="Головне меню">
+            <button class="nav-close" type="button" aria-label="Закрити меню">×</button>
+
             <ul class="nav-list">
                 <li><a href="#about">Про сервіс</a></li>
                 <li><a href="#features">Можливості</a></li>
@@ -51,6 +53,10 @@
                 <p class="lead">
                     Перевірка IP-адрес та базових мережевих даних через вебінтерфейс або API.
                 </p>
+                <div class="hero-actions">
+                    <a class="button cta-button" href="#lookup">Перевірити IP</a>
+                    <a class="button button-secondary" href="#api">Отримати API доступ</a>
+                </div>
             </div>
 
             <figure class="hero-banner">
@@ -78,23 +84,42 @@
         <div class="container">
             <h2 id="features-title">Можливості</h2>
 
+            <div class="filters" aria-label="Фільтрація карток">
+                <button class="filter-btn is-active" type="button" data-filter="all">Всі</button>
+                <button class="filter-btn" type="button" data-filter="lookup">Lookup</button>
+                <button class="filter-btn" type="button" data-filter="api">API</button>
+                <button class="filter-btn" type="button" data-filter="analytics">Аналітика</button>
+            </div>
+
             <div class="cards">
-                <article class="card">
+                <article class="card" data-category="lookup">
+                    <button class="favorite-btn" type="button" aria-label="Додати в обране">
+                        <span class="favorite-icon">♡</span>
+                    </button>
                     <h3>Перевірка IP</h3>
                     <p>Введення IP-адреси та отримання відповіді у вибраному форматі.</p>
                 </article>
 
-                <article class="card">
+                <article class="card" data-category="api">
+                    <button class="favorite-btn" type="button" aria-label="Додати в обране">
+                        <span class="favorite-icon">♡</span>
+                    </button>
                     <h3>API доступ</h3>
                     <p>Форма для запиту токена, щоб інтегрувати сервіс у свої системи.</p>
                 </article>
 
-                <article class="card">
+                <article class="card" data-category="lookup">
+                    <button class="favorite-btn" type="button" aria-label="Додати в обране">
+                        <span class="favorite-icon">♡</span>
+                    </button>
                     <h3>Швидкий інтерфейс</h3>
                     <p>Зручний вебінтерфейс для ручної перевірки адрес без зайвих дій.</p>
                 </article>
 
-                <article class="card">
+                <article class="card" data-category="analytics">
+                    <button class="favorite-btn" type="button" aria-label="Додати в обране">
+                        <span class="favorite-icon">♡</span>
+                    </button>
                     <h3>Мережева аналітика</h3>
                     <p>Базова інформація для технічного аналізу мережевого трафіку та діагностики.</p>
                 </article>
@@ -102,7 +127,6 @@
         </div>
     </section>
 
-    <!-- ФОРМА 1 -->
     <section id="lookup" class="section" aria-labelledby="lookup-title">
         <div class="container">
             <h2 id="lookup-title">Перевірка IP</h2>
@@ -132,12 +156,11 @@
                     </select>
                 </div>
 
-                <button class="button" type="submit">Перевірити</button>
+                <button class="button cta-button" type="submit">Перевірити</button>
             </form>
         </div>
     </section>
 
-    <!-- ФОРМА 2 -->
     <section id="api" class="section" aria-labelledby="api-title">
         <div class="container">
             <h2 id="api-title">Запит доступу до API</h2>
@@ -170,7 +193,7 @@
                     >
                 </div>
 
-                <button class="button" type="submit">Надіслати</button>
+                <button class="button cta-button" type="submit">Надіслати</button>
             </form>
         </div>
     </section>
