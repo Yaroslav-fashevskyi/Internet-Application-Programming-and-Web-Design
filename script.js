@@ -2,10 +2,13 @@ const burgerButton = document.querySelector('.burger');
 const nav = document.querySelector('.site-nav');
 const navCloseButton = document.querySelector('.nav-close');
 const navLinks = document.querySelectorAll('.site-nav a');
-const favoriteButtons = document.querySelectorAll('.favorite-btn');
 const filterButtons = document.querySelectorAll('.filter-btn');
-const cards = document.querySelectorAll('.card');
 const ctaButtons = document.querySelectorAll('.cta-button');
+const cardsContainer = document.querySelector('#items-grid');
+const loader = document.querySelector('#loader');
+
+let allCardsData = [];
+let activeFilter = 'all';
 
 function openMenu() {
     if (!burgerButton || !nav) return;
@@ -55,37 +58,150 @@ if (burgerButton && nav) {
     });
 }
 
-favoriteButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        button.classList.toggle('is-active');
+function setLoaderVisibility(isVisible) {
+    if (!loader) return;
 
-        const icon = button.querySelector('.favorite-icon');
-        const isActive = button.classList.contains('is-active');
+    loader.hidden = !isVisible;
+}
 
-        if (icon) {
-            icon.textContent = isActive ? '♥' : '♡';
+function renderError() {
+    if (!cardsContainer) return;
+
+    cardsContainer.innerHTML = `
+        <div class="message-card error-message">
+            <h3>Помилка завантаження</h3>
+            <p>Вибачте, дані тимчасово недоступні. Спробуйте оновити сторінку.</p>
+        </div>
+    `;
+}
+
+function getFilteredCards(dataArray, filterValue) {
+    if (filterValue === 'all') {
+        return dataArray;
+    }
+
+    return dataArray.filter((item) => item.category === filterValue);
+}
+
+function createCardMarkup(item) {
+    const availabilityClass = item.inStock ? 'status-available' : 'status-unavailable';
+    const availabilityText = item.inStock ? 'Доступно' : 'Недоступно';
+    const badgeClass = item.isPremium ? 'card-badge premium' : 'card-badge standard';
+    const badgeText = item.isPremium ? 'Premium' : 'Base';
+
+    return `
+        <article class="card" data-category="${item.category}">
+            <button class="favorite-btn" type="button" aria-label="Додати в обране">
+                <span class="favorite-icon">♡</span>
+            </button>
+
+            <div class="card-media">
+                <img src="${item.image}" alt="${item.title}">
+            </div>
+
+            <div class="card-content">
+                <div class="card-top-row">
+                    <span class="${badgeClass}">${badgeText}</span>
+                    <span class="card-category">${item.categoryLabel}</span>
+                </div>
+
+                <h3>${item.title}</h3>
+                <p class="card-description">${item.description}</p>
+
+                <ul class="card-meta">
+                    <li><strong>Джерело:</strong> ${item.source}</li>
+                    <li><strong>Поля:</strong> ${item.fieldsCount}</li>
+                    <li><strong>Оновлення:</strong> ${item.updateInterval}</li>
+                </ul>
+
+                <div class="card-bottom-row">
+                    <span class="card-price">${item.price} грн/міс</span>
+                    <span class="card-status ${availabilityClass}">${availabilityText}</span>
+                </div>
+
+                <button class="button card-action" type="button" ${!item.inStock ? 'disabled' : ''}>
+                    ${item.inStock ? 'Детальніше' : 'Немає в наявності'}
+                </button>
+            </div>
+        </article>
+    `;
+}
+
+function attachFavoriteHandlers() {
+    const favoriteButtons = document.querySelectorAll('.favorite-btn');
+
+    favoriteButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            button.classList.toggle('is-active');
+
+            const icon = button.querySelector('.favorite-icon');
+            const isActive = button.classList.contains('is-active');
+
+            if (icon) {
+                icon.textContent = isActive ? '♥' : '♡';
+            }
+
+            button.setAttribute(
+                'aria-label',
+                isActive ? 'Прибрати з обраного' : 'Додати в обране'
+            );
+        });
+    });
+}
+
+function renderCards(dataArray) {
+    if (!cardsContainer) return;
+
+    const filteredCards = getFilteredCards(dataArray, activeFilter);
+    cardsContainer.innerHTML = '';
+
+    if (!filteredCards.length) {
+        cardsContainer.innerHTML = `
+            <div class="message-card empty-message">
+                <h3>Нічого не знайдено</h3>
+                <p>Для цього фільтра наразі немає доступних карток.</p>
+            </div>
+        `;
+        return;
+    }
+
+    filteredCards.forEach((item) => {
+        const cardHTML = createCardMarkup(item);
+        cardsContainer.insertAdjacentHTML('beforeend', cardHTML);
+    });
+
+    attachFavoriteHandlers();
+}
+
+async function loadData() {
+    try {
+        setLoaderVisibility(true);
+
+        const response = await fetch('data.json');
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
         }
 
-        button.setAttribute(
-            'aria-label',
-            isActive ? 'Прибрати з обраного' : 'Додати в обране'
-        );
-    });
-});
+        const data = await response.json();
+        allCardsData = data;
+        renderCards(allCardsData);
+    } catch (error) {
+        renderError();
+        console.error('Помилка отримання даних:', error);
+    } finally {
+        setLoaderVisibility(false);
+    }
+}
 
 filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
-        const filterValue = button.dataset.filter;
+        activeFilter = button.dataset.filter;
 
         filterButtons.forEach((item) => item.classList.remove('is-active'));
         button.classList.add('is-active');
 
-        cards.forEach((card) => {
-            const category = card.dataset.category;
-            const shouldShow = filterValue === 'all' || category === filterValue;
-
-            card.classList.toggle('hidden', !shouldShow);
-        });
+        renderCards(allCardsData);
     });
 });
 
@@ -107,3 +223,5 @@ ctaButtons.forEach((button) => {
         }, 1400);
     });
 });
+
+document.addEventListener('DOMContentLoaded', loadData);
