@@ -3,7 +3,7 @@ const nav = document.querySelector('.site-nav');
 const navCloseButton = document.querySelector('.nav-close');
 const navLinks = document.querySelectorAll('.site-nav a');
 const filterButtons = document.querySelectorAll('.filter-btn');
-const ctaButtons = document.querySelectorAll('.cta-button');
+const forms = document.querySelectorAll('.form');
 const cardsContainer = document.querySelector('#items-grid');
 const loader = document.querySelector('#loader');
 
@@ -30,12 +30,7 @@ function closeMenu() {
 
 function toggleMenu() {
     if (!nav) return;
-
-    if (nav.classList.contains('is-open')) {
-        closeMenu();
-    } else {
-        openMenu();
-    }
+    nav.classList.contains('is-open') ? closeMenu() : openMenu();
 }
 
 if (burgerButton && nav) {
@@ -46,9 +41,7 @@ if (burgerButton && nav) {
     }
 
     navLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-            closeMenu();
-        });
+        link.addEventListener('click', closeMenu);
     });
 
     window.addEventListener('resize', () => {
@@ -62,6 +55,7 @@ function setLoaderVisibility(isVisible) {
     if (!loader) return;
 
     loader.hidden = !isVisible;
+    loader.style.display = isVisible ? 'inline-flex' : 'none';
 }
 
 function renderError() {
@@ -70,7 +64,7 @@ function renderError() {
     cardsContainer.innerHTML = `
         <div class="message-card error-message">
             <h3>Помилка завантаження</h3>
-            <p>Вибачте, дані тимчасово недоступні. Спробуйте оновити сторінку.</p>
+            <p>Вибачте, дані тимчасово недоступні. Спробуйте оновити сторінку пізніше.</p>
         </div>
     `;
 }
@@ -92,7 +86,7 @@ function createCardMarkup(item) {
     return `
         <article class="card" data-category="${item.category}">
             <button class="favorite-btn" type="button" aria-label="Додати в обране">
-                <span class="favorite-icon">♡</span>
+                <span class="favorite-icon" aria-hidden="true">♡</span>
             </button>
 
             <div class="card-media">
@@ -166,14 +160,13 @@ function renderCards(dataArray) {
     }
 
     filteredCards.forEach((item) => {
-        const cardHTML = createCardMarkup(item);
-        cardsContainer.insertAdjacentHTML('beforeend', cardHTML);
+        cardsContainer.insertAdjacentHTML('beforeend', createCardMarkup(item));
     });
 
     attachFavoriteHandlers();
 }
 
-async function loadData() {
+async function fetchData() {
     try {
         setLoaderVisibility(true);
 
@@ -205,23 +198,35 @@ filterButtons.forEach((button) => {
     });
 });
 
-ctaButtons.forEach((button) => {
-    button.addEventListener('click', (event) => {
-        const form = button.closest('form');
-
-        if (!form) return;
-
+forms.forEach((form) => {
+    form.addEventListener('submit', (event) => {
         event.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const button = form.querySelector('.cta-button');
+        const status = form.querySelector('.form-status');
+
+        if (!button) return;
 
         button.disabled = true;
         button.dataset.originalText = button.textContent;
         button.innerHTML = '<span class="spinner" aria-hidden="true"></span> Обробка...';
 
-        setTimeout(() => {
+        window.setTimeout(() => {
             button.disabled = false;
             button.textContent = button.dataset.originalText || 'Готово';
-        }, 1400);
+
+            if (status) {
+                status.textContent = 'Запит прийнято. Перевірка виконана успішно.';
+            }
+
+            form.reset();
+        }, 900);
     });
 });
 
-document.addEventListener('DOMContentLoaded', loadData);
+document.addEventListener('DOMContentLoaded', fetchData);

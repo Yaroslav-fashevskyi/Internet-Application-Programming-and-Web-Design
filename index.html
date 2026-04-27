@@ -4,21 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>IP Lookup Service</title>
-    <meta name="description" content="IP Lookup Service — вебінтерфейс і API для отримання інформації про айпі.">
+    <title>IP Lookup Service — Network information panel</title>
+    <meta name="description" content="IP Lookup Service — вебінтерфейс для перевірки IP-адрес, ASN, провайдерів і базових мережевих даних.">
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<a class="skip-link" href="#main">Перейти до контенту</a>
+<a class="skip-link" href="#main">Перейти до основного контенту</a>
 
 <header class="site-header">
     <div class="container header-inner">
-        <div class="brand banner" aria-label="IP Lookup Service">
-            <div class="banner-title">IP Lookup Service</div>
-            <div class="banner-subtitle">Network &amp; IP information panel</div>
-        </div>
+        <a class="brand banner" href="#main" aria-label="IP Lookup Service — на головний екран">
+            <span class="banner-title">IP Lookup Service</span>
+            <span class="banner-subtitle">Network &amp; IP information panel</span>
+        </a>
 
         <button
                 class="burger"
@@ -49,11 +49,13 @@
     <section class="hero" aria-labelledby="page-title">
         <div class="container hero-layout">
             <div class="hero-text">
+                <p class="eyebrow">Network intelligence</p>
                 <h1 id="page-title">IP Lookup</h1>
                 <p class="lead">
-                    Перевірка IP-адрес, ASN, провайдерів, типу мережі та базових мережевих даних через вебінтерфейс або API.
+                    Вебінтерфейс для швидкої перевірки IP-адрес, ASN, провайдерів, типу мережі та базових мережевих даних.
+                    Підходить для технічної підтримки, аналізу трафіку та первинної перевірки підозрілих адрес.
                 </p>
-                <div class="hero-actions">
+                <div class="hero-actions" aria-label="Основні дії">
                     <a class="button cta-button" href="#lookup">Перевірити IP</a>
                     <a class="button button-secondary" href="#api">Отримати API доступ</a>
                 </div>
@@ -62,29 +64,33 @@
             <figure class="hero-banner">
                 <img
                         src="img/panel-banner.png"
-                        alt="Панель IP Lookup Service з полем введення IP та результатами перевірки"
+                        alt="Панель IP Lookup Service з полем введення IP-адреси та блоком результатів перевірки"
                         width="800"
                         height="450"
                 >
+                <figcaption>Приклад інтерфейсу для перевірки IP-адреси.</figcaption>
             </figure>
         </div>
     </section>
 
     <section id="about" class="section" aria-labelledby="about-title">
-        <div class="container">
+        <div class="container section-card">
             <h2 id="about-title">Про сервіс</h2>
             <p>
                 Сервіс дозволяє швидко перевіряти IP-адреси, працювати з API, аналізувати походження адрес,
-                визначати тип мережі та використовувати результати у технічній підтримці й аналізі трафіку.
+                визначати тип мережі та використовувати результати у технічній підтримці або аналізі трафіку.
             </p>
         </div>
     </section>
 
     <section id="features" class="section" aria-labelledby="features-title">
-        <div class="container">
+        <div class="container section-card">
             <h2 id="features-title">Можливості</h2>
+            <p class="section-description">
+                Основні інструменти сервісу зібрані в окремі картки. Для зручності їх можна відфільтрувати за напрямом роботи.
+            </p>
 
-            <div class="filters" aria-label="Фільтрація карток">
+            <div class="filters" aria-label="Фільтрація карток можливостей">
                 <button class="filter-btn is-active" type="button" data-filter="all">Всі</button>
                 <button class="filter-btn" type="button" data-filter="lookup">Lookup</button>
                 <button class="filter-btn" type="button" data-filter="api">API</button>
@@ -102,12 +108,15 @@
     </section>
 
     <section id="lookup" class="section" aria-labelledby="lookup-title">
-        <div class="container">
+        <div class="container section-card">
             <h2 id="lookup-title">Перевірка IP</h2>
+            <p class="section-description">
+                Введіть IPv4-адресу та оберіть формат відповіді. Сервіс підготує короткий технічний результат для подальшої перевірки.
+            </p>
 
-            <form class="form" action="#" method="get" novalidate>
+            <form class="form" action="#" method="get">
                 <div class="form-row">
-                    <label for="ip">IP-адреса (IPv4)</label>
+                    <label for="ip">IP-адреса IPv4</label>
                     <input
                             id="ip"
                             name="ip"
@@ -119,27 +128,33 @@
                             pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
                             autocomplete="off"
                     >
+                    <span class="error-message">Введіть коректну IPv4-адресу, наприклад 8.8.8.8.</span>
                 </div>
 
                 <div class="form-row">
                     <label for="format">Формат відповіді</label>
                     <select id="format" name="format" required>
-                        <option value="">Оберіть</option>
+                        <option value="">Оберіть формат</option>
                         <option value="ui">UI</option>
                         <option value="json">JSON</option>
                     </select>
+                    <span class="error-message">Оберіть формат відповіді.</span>
                 </div>
 
                 <button class="button cta-button" type="submit">Перевірити</button>
+                <p class="form-status" aria-live="polite"></p>
             </form>
         </div>
     </section>
 
     <section id="api" class="section" aria-labelledby="api-title">
-        <div class="container">
+        <div class="container section-card">
             <h2 id="api-title">Запит доступу до API</h2>
+            <p class="section-description">
+                Залиште контактні дані, щоб отримати доступ до API та отримати коротку консультацію щодо інтеграції.
+            </p>
 
-            <form class="form" action="#" method="post" novalidate>
+            <form class="form" action="#" method="post">
                 <div class="form-row">
                     <label for="api-email">Email</label>
                     <input
@@ -150,6 +165,21 @@
                             required
                             autocomplete="email"
                     >
+                    <span class="error-message">Введіть коректну email-адресу.</span>
+                </div>
+
+                <div class="form-row">
+                    <label for="api-phone">Телефон</label>
+                    <input
+                            id="api-phone"
+                            name="phone"
+                            type="tel"
+                            placeholder="+380XXXXXXXXX"
+                            required
+                            pattern="^\+380[0-9]{9}$"
+                            autocomplete="tel"
+                    >
+                    <span class="error-message">Введіть телефон у форматі +380XXXXXXXXX.</span>
                 </div>
 
                 <div class="form-row">
@@ -165,9 +195,11 @@
                             pattern="^[a-z0-9-]+$"
                             autocomplete="off"
                     >
+                    <span class="error-message">Назва має містити 3–32 символи: малі латинські літери, цифри або дефіс.</span>
                 </div>
 
                 <button class="button cta-button" type="submit">Надіслати</button>
+                <p class="form-status" aria-live="polite"></p>
             </form>
         </div>
     </section>
@@ -175,7 +207,7 @@
 
 <footer class="site-footer">
     <div class="container">
-        <p>© <time datetime="2026">2026</time> IP Lookup Service</p>
+        <p>© <time datetime="2026">2026</time> IP Lookup Service. Network information panel.</p>
     </div>
 </footer>
 
